@@ -175,7 +175,10 @@ footer มีบรรทัด Tagline (class="footer-tagline") อยู่ �
 - เว็บย้ายจาก Vercel Hobby (ข้อกำหนดให้ใช้ส่วนตัวที่ไม่ใช่เชิงพาณิชย์) มา Cloudflare เมื่อ 2026-10-29 และลบโปรเจกต์ Vercel พร้อม vercel.json / .vercelignore แล้วเมื่อ 2026-11-14 — ตอนนี้ไม่มีโฮสต์สำรอง ถ้าเว็บพังให้ย้อนเวอร์ชันที่ Cloudflare (Deployments) หรือ git revert
 - โครงสร้างบน Cloudflare: www.jat-en.com = Custom Domain ของ Worker `jat-en-website`; jat-en.com = A `192.0.2.0` แบบ Proxied (ค่าสมมุติ) + Redirect Rule `root to www` (301 คงเส้นทางและพารามิเตอร์) — ห้ามลบระเบียน A นี้ ไม่งั้น jat-en.com จะเข้าไม่ได้
 - ควรเปิด 2FA ที่ GitHub, Cloudflare และ GoDaddy และเปิดต่ออายุโดเมนอัตโนมัติ (โดเมนหมดอายุ 2028-02-26)
-- อีเมลบริษัทใช้ Microsoft 365 มี SPF (`-all`), DKIM (CNAME selector1/selector2._domainkey, DNS only) และ DMARC (`p=none` รายงานเข้า Cloudflare → Email → DMARC Management) ครบแล้วเมื่อ 2026-10-29 — ทดสอบส่งเข้า Gmail ผ่านทั้ง 3 อย่าง งานต่อไป: ดูรายงานแล้วค่อยปรับเป็น `quarantine` (เช็กก่อนว่าระบบ HR ส่งอีเมลในชื่อ @jat-en.com หรือไม่)
+- อีเมลบริษัทใช้ Microsoft 365 มี SPF (`-all`), DKIM (CNAME selector1/selector2._domainkey, DNS only) และ DMARC (`p=none` รายงานเข้า Cloudflare → Email → DMARC Management) ครบแล้วเมื่อ 2026-10-29 — ทดสอบส่งเข้า Gmail ผ่านทั้ง 3 อย่าง
+  - รายงาน 30 วัน (2026-12-17): อีเมลจริงผ่าน 128/130 ฉบับ ระบบ HR ไม่ส่งอีเมล (เจ้าของยืนยัน) ที่ไม่ผ่าน 2 ฉบับมาจาก IP 35.174.145.124 (`us.cloud-sec-av.com` ระบบสแกนอีเมลของ Check Point ที่ลูกค้ารายหนึ่งใช้คู่กับ Microsoft 365) ไม่ใช่การปลอมอีเมล
+  - เจ้าของเลือกคง `p=none` ไว้ก่อน เพราะถ้าเป็น `quarantine` Microsoft 365 ของลูกค้ารายนั้นอาจกักอีเมลเราไว้โดยผู้รับไม่เห็น — ก่อนเปลี่ยนควรหาว่าเป็นลูกค้ารายไหน (อีเมลที่ส่งออกวันที่ 7 พ.ย., 24 พ.ย., 5–6 ธ.ค. 2026) แล้วขอให้ IT ลูกค้าอนุญาต jat-en.com
+- ถอดแอป Vercel ออกจาก GitHub แล้ว (2026-12-17) แอปที่เหลือของ Cloudflare ห้ามถอน เพราะใช้ deploy เว็บ
 
 ## งานที่เหลือ (ยังไม่ทำ)
 1. เติมสเปก/จุดเด่นแต่ละกลุ่มสินค้า (รอเจ้าของกรอกข้อมูลในแบบฟอร์ม Word แล้วเอามาลงหน้า products ทั้ง 2 ภาษา)
